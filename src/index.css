@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@plugin "daisyui";
+@font-face {
+  font-family: "byekan";
+  src:
+    url("/fonts/fa/BYekan+.ttf") format("truetype"),
+    url("/fonts/fa/BYekan+.woff") format("woff"),
+    url("/fonts/fa/BYekan+.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "yekan";
+  src:
+    url("/fonts/fa/Yekan.ttf") format("truetype"),
+    url("/fonts/fa/Yekan.woff") format("woff"),
+    url("/fonts/fa/Yekan.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@theme {
+  --font-byekan: "byekan", sans-serif;
+  --font-yekan: "yekan", sans-serif;
+}
