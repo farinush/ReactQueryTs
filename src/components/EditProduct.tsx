@@ -1,5 +1,5 @@
 import type React from "react";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import { PageContext } from "../utils/PageContext";
 import { useDetailProducts, useEditProducts } from "../Hooks/useProducts";
 import { useCategories2 } from "../Hooks/useCategories";
@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 
 const EditProduct = () => {
   const [file, setFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
+  const [selectedPreview, setSelectedPreview] = useState<string | null>(null);
   const navigate = useNavigate();
   const pageCtx = useContext(PageContext);
   if (!pageCtx) {
@@ -25,12 +25,8 @@ const EditProduct = () => {
     isPending: productDetailIsPending,
   } = useDetailProducts(id);
 
-  useEffect(() => {
-    if (productDetail) {
-      setPreview(productDetail.image);
-    }
-  }, [productDetail]);
   const { mutate, error, isError, isPending } = useEditProducts();
+  const previewUrl = selectedPreview ?? productDetail?.image ?? null;
   const {
     data: categoryData,
     error: categoryError,
@@ -43,8 +39,7 @@ const EditProduct = () => {
     const selectedFile = e.target.files?.[0];
     if (!selectedFile) return;
     setFile(selectedFile);
-    const imageUrl = URL.createObjectURL(selectedFile);
-    setPreview(imageUrl);
+    setSelectedPreview(URL.createObjectURL(selectedFile));
   }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -86,8 +81,8 @@ const EditProduct = () => {
   return (
     <>
       <div className="fixed inset-0 bg-black/65 z-40"></div>
-      <div className="fixed inset-0 bg-blue-400/75 z-50 top-62.5 left-150 w-175 h-125 rounded-[10px] p-4">
-        <form onSubmit={handleSubmit}>
+      <div className="fixed inset-0 z-50 mx-auto my-8 flex max-h-[90vh] w-[min(92vw,700px)] items-start justify-center rounded-[10px] bg-blue-400/75 p-4 shadow-2xl">
+        <form onSubmit={handleSubmit} className="w-full overflow-y-auto">
           <h1 className="text-[25px] text-white mx-3">ایجاد محصول</h1>
           <div className="flex items-center gap-x-2.5 mx-3 p-6">
             <label htmlFor="name">نام محصول</label>
@@ -150,10 +145,10 @@ const EditProduct = () => {
               accept="image/*"
               className="border border-black rounded-[5px] px-2 w-[60%]"
             />
-            {preview && (
+            {previewUrl && (
               <img
-                className="w-12.5 h-12.5 object-cover"
-                src={preview}
+                className="h-12 w-12 object-cover"
+                src={previewUrl}
                 alt="preview"
               />
             )}

@@ -10,24 +10,24 @@ const Brands = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [ordering, setOrdering] = useState("-created_at");
   const pageCtx = useContext(PageContext);
-  
+
   const debouncesearch = useRef<DebouncedFunc<(value: string) => void> | null>(
     null,
   );
+
   useEffect(() => {
     debouncesearch.current = debounce((value: string) => {
       setSearchTerm(value);
     }, 500);
+
     return () => {
       debouncesearch.current?.cancel();
     };
   }, []);
+
   function handleInput(e: React.ChangeEvent<HTMLInputElement>) {
     debouncesearch.current?.(e.target.value);
   }
-  useEffect(() => {
-    console.log(searchTerm);
-  }, [searchTerm]);
 
   const {
     data: categoryData,
@@ -51,109 +51,132 @@ const Brands = () => {
   function handleOpenNew() {
     pageCtx.openNewCategory();
   }
+
   function handleOpenEdit(id: number) {
     pageCtx.openEditCategory(id);
   }
+
   if (categoryIsPending) {
-    return <p>در حال بارگذاری برندها....</p>;
+    return <p className="p-6 text-white">در حال بارگذاری برندها....</p>;
   }
+
   if (categoryIsError) {
-    return <p>{categoryError.message}</p>;
+    return <p className="p-6 text-red-500">{categoryError.message}</p>;
   }
+
   return (
-    <div className="font-byekan">
-      <div className="mx-20 mt-[50px]">
-        <input
-          type="search"
-          placeholder="سرچ"
-          onChange={handleInput}
-          className="border border-white rounded-[8px] text-white px-5 w-[20%]"
-        />
-      </div>
-      <div className="flex justify-between mx-5 p-4">
-        <div>
-          <h1 className="text-[30px] font-byekan mx-15 text-white mt-1.25">
+    <div className="font-byekan text-slate-800">
+      <div className="mx-auto w-full max-w-6xl px-3 pt-6 sm:px-5">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <input
+            type="search"
+            placeholder="سرچ"
+            onChange={handleInput}
+            className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-slate-800 placeholder:text-slate-500 sm:max-w-xs"
+          />
+        </div>
+
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h1 className="text-2xl font-bold text-slate-800 sm:text-3xl">
             دسته بندی ها
           </h1>
+          <button
+            onClick={handleOpenNew}
+            className="w-full rounded-xl border border-blue-700 bg-blue-600 px-3 py-2 text-sm text-white transition hover:bg-blue-500 sm:w-auto"
+          >
+            ایجاد دسته بندی +
+          </button>
         </div>
-        <div className="border border-blue-800 w-fith-fit py-2 px-3 mx-17 flex justify-center items-center text-white bg-blue-700/45 rounded-[10px] text-[20px] hover:-translate-y-0.5 duration-75 ease-in-out transition-all hover:bg-blue-700/65">
-          <button onClick={handleOpenNew}>ایجاد دسته بندی +</button>
-        </div>
-      </div>
-      <div className="w-[50%] flex gap-x-[20px] mx-10 h-[50px] items-center text-[16px] text-blue-200 font-bold">
-        <div className="flex gap-x-[10px] items-center text-[20px] ms-8 font-semibold">
-          <CiTextAlignRight />
-          <h1 className="text-[16px] text-white">مرتب سازی:</h1>
-        </div>
-        <div>
+
+        <div className="mb-4 flex flex-wrap items-center gap-3 text-[16px] text-slate-700">
+          <div className="flex items-center gap-2 font-semibold text-slate-800">
+            <CiTextAlignRight />
+            <span>مرتب سازی:</span>
+          </div>
           <button
             onClick={() => setOrdering("name")}
-            className="w-fit h-fit  px-2 hover:border hover:border-black hover:rounded-[5px]"
+            className="rounded-md px-2 py-1 transition hover:bg-slate-100"
           >
             نام
           </button>
-        </div>
-        <div>
           <button
             onClick={() => setOrdering("-created_at")}
-            className="w-fit h-fit px-2 hover:border hover:border-black hover:rounded-[5px]"
+            className="rounded-md px-2 py-1 transition hover:bg-slate-100"
           >
             جدیدترین
           </button>
         </div>
-      </div>
-      <Window2 />
-      <div className="mt-[15px] text-[18px] text-white  grid grid-cols-4 mx-auto text-center w-[90%]">
-        <h1>نام گروه بندی</h1>
-        <h1>تاریخ ایجاد</h1>
-        <h1>تاریخ به روز رسانی</h1>
-      </div>
-      <hr className="border border-black my-[10px]  w-[90%] mx-auto" />
-      {categoryData && (
-        <div className=" border border-black bg-white/55 h-140.75  mx-auto text-center p-3 w-[90%] flex gap-y-0.5 flex-col">
-          <div className=" overflow-y-auto">
-            {categoryData.map((item) => {
-              return (
-                <div key={item.id}>
-                  <div className="grid grid-cols-4 hover:-translate-y-0.5 duration-100 transition-all ease-in-out hover:font-semibold">
-                    <h1>{item.name}</h1>
-                    <h1>
-                      {new Date(item.created_at).toLocaleDateString("fa-IR")}
-                    </h1>
-                    <h1>
-                      {new Date(item.updated_at).toLocaleDateString("fa-IR")}
-                    </h1>
-                    <div className="flex gap-x-1.25 items-center">
+
+        <Window2 />
+
+        <div className="hidden grid-cols-4 gap-3 border-b border-slate-200 pb-3 text-center text-base font-semibold text-slate-700 md:grid">
+          <h1>نام گروه بندی</h1>
+          <h1>تاریخ ایجاد</h1>
+          <h1>تاریخ به روز رسانی</h1>
+          <h1>عملیات</h1>
+        </div>
+
+        {categoryData && (
+          <div className="mt-4 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+            <div className="space-y-3">
+              {categoryData.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-lg border border-slate-200 bg-slate-50 p-3 transition hover:shadow-sm md:p-4"
+                >
+                  <div className="grid gap-2 md:grid-cols-4 md:items-center md:text-center">
+                    <div className="md:flex md:items-center md:justify-center">
+                      <span className="font-semibold text-slate-800 md:hidden">
+                        نام گروه بندی:{" "}
+                      </span>
+                      <h1 className="text-slate-800">{item.name}</h1>
+                    </div>
+                    <div className="md:flex md:items-center md:justify-center">
+                      <span className="font-semibold text-slate-800 md:hidden">
+                        تاریخ ایجاد:{" "}
+                      </span>
+                      <h1 className="text-slate-800">
+                        {new Date(item.created_at).toLocaleDateString("fa-IR")}
+                      </h1>
+                    </div>
+                    <div className="md:flex md:items-center md:justify-center">
+                      <span className="font-semibold text-slate-800 md:hidden">
+                        تاریخ به روز رسانی:{" "}
+                      </span>
+                      <h1 className="text-slate-800">
+                        {new Date(item.updated_at).toLocaleDateString("fa-IR")}
+                      </h1>
+                    </div>
+                    <div className="flex items-center justify-start gap-2 md:justify-center">
                       <button
                         disabled={deleteIsPending && deletingId === item.id}
                         onClick={() => handleDelete(item.id)}
-                        className="bg-red-700/45 rounded-[8px] px-2 py-1 w-24 h-fit"
+                        className="rounded-lg bg-red-500/90 px-2 py-1 text-sm text-white disabled:opacity-60"
                       >
                         {deleteIsPending && deletingId === item.id
                           ? "درحال حذف..."
                           : "حذف"}
                       </button>
-                      /
                       <button
                         onClick={() => handleOpenEdit(item.id)}
-                        className="bg-green-700/45 rounded-lg px-2 py-1 w-fit h-fit"
+                        className="rounded-lg bg-emerald-500 px-2 py-1 text-sm text-white"
                       >
                         ویرایش
                       </button>
                     </div>
                   </div>
-                  <hr className="border border-black my-[12px]  w-[90%] mx-auto" />
                 </div>
-              );
-            })}
-          </div>
-          {deleteIsError && (
-            <div className="text-red-500">
-              <p>{deleteError.message}</p>
+              ))}
             </div>
-          )}
-        </div>
-      )}
+
+            {deleteIsError && (
+              <div className="mt-3 text-red-500">
+                <p>{deleteError.message}</p>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

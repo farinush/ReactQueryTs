@@ -47,8 +47,8 @@ const NewProduct = () => {
   return (
     <>
       <div className="fixed inset-0 bg-black/65 z-40"></div>
-      <div className="fixed z-50 inset-0 bg-cyan-600 rounded-[10px] border-2 border-white w-[500px] h-[450px] top-[250px] left-[650px] p-3">
-        <form onSubmit={handleSubmit}>
+      <div className="fixed inset-0 z-50 mx-auto my-8 flex max-h-[90vh] w-[min(92vw,500px)] items-start justify-center rounded-[10px] border-2 border-white bg-cyan-600 p-3 shadow-2xl">
+        <form onSubmit={handleSubmit} className="w-full overflow-y-auto">
           <h1 className="text-[25px] text-white mx-3">خودرو جدید</h1>
           <div className="flex items-center gap-x-[10px] mx-3 p-6">
             <label htmlFor="name">نام خودرو</label>
@@ -59,16 +59,16 @@ const NewProduct = () => {
               className="border border-black rounded-[8px]"
             ></textarea>
           </div>
-          <div className="flex items-center gap-x-[10px] mx-8 px-2">
+          <div className="mx-8 flex items-center gap-x-[10px] px-2">
             <label htmlFor="price">قیمت</label>
             <input
               type="text"
               name="price"
               id="price"
               required
-              className="border border-black w-[20%] rounded-[8px]"
+              className="w-[20%] rounded-[8px] border border-black"
             />
-           $(دلار آمریکا)
+            <span>$ (دلار آمریکا)</span>
           </div>
           {categoryData && (
             <div className="w-fit h-fit border border-black flex mt-[30px] mx-10 p-2 rounded-[8px]">

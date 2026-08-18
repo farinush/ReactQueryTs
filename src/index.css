@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@plugin "daisyui";
+
 @font-face {
   font-family: "byekan";
   src:
@@ -20,7 +20,46 @@
   font-style: normal;
 }
 
-@theme {
+:root {
   --font-byekan: "byekan", sans-serif;
   --font-yekan: "yekan", sans-serif;
+  color-scheme: light;
+  font-family: var(--font-yekan);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0f172a;
+  color: #0f172a;
+  direction: rtl;
+  font-family: var(--font-yekan);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.font-byekan {
+  font-family: var(--font-byekan);
 }
