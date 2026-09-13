@@ -7,11 +7,11 @@ A **TypeScript** admin dashboard with access/refresh token authentication, infin
 
 ---
 
-## 📖 Overview
+##  Overview
 
 This project started as a way to properly learn **TanStack Query (React Query)** and **token-based authentication** end-to-end, instead of just following a tutorial. It's a small but complete dashboard: log in, browse products with infinite scroll, filter/search/sort them, and create, edit, or delete products and categories — all backed by a real token-refresh flow.
 
-## ✨ Features
+##  Features
 
 -  **Access/refresh token authentication** with automatic silent refresh on `401` responses via an Axios response interceptor
 -  **Infinite scroll product list** using `useInfiniteQuery`, with server-driven pagination (`next` URL parsed for the next page number)
@@ -21,13 +21,13 @@ This project started as a way to properly learn **TanStack Query (React Query)**
 -  **Cookie-based token storage** (custom `setCookie` / `getCookie` / `deleteCookie` helpers) instead of `localStorage`
 -  Tailwind CSS + DaisyUI, with Framer Motion for transitions
 
-## 🧠 Key Technical Decisions
+##  Key Technical Decisions
 
 - **Cookies over localStorage for tokens** — I chose cookies for storing the access/refresh tokens instead of `localStorage`. `localStorage` is readable by any script on the page, which makes stolen tokens easier to exfiltrate via XSS; cookies (especially with proper flags) reduce that surface. This was a deliberate trade-off I looked into after reading about common auth pitfalls.
 - **A single Axios instance with interceptors** (`apiTs`) — all requests attach the current token automatically, and a `401` response triggers exactly one silent token refresh + request retry (`reTry` flag prevents infinite refresh loops), rather than sprinkling refresh logic across every API call.
 - **TanStack Query as the single source of server state** — no Redux for server data; Redux Toolkit is present in the dependencies but the actual data-fetching state (products, categories, auth mutations) is handled entirely through Query's cache, mutations, and `invalidateQueries`, which removes a lot of manual loading/error state juggling.
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Category | Tools |
 |---|---|
